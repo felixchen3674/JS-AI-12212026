@@ -1,0 +1,4019 @@
+/* Shared look for every curriculum page (home, lecture, notes, practice, concepts).
+   One stylesheet for the whole SPA instead of copy-pasted <style> blocks per page,
+   since (unlike week1) this is a real bundled app, not standalone static HTML files.
+
+   The rules below are scoped per page type (.home-page / .notes-page / .practice-page /
+   .concepts-page / .lecture-page) so each one matches its week1 counterpart's <style>
+   block exactly — week1 deliberately styles h1/h2/pre/callout differently per page type,
+   and collapsing them into one generic .page rule is what made week2 drift. */
+
+/* ------------------------------------------------------------------ */
+/* base — the shared body rules from every week1 page                   */
+/* ------------------------------------------------------------------ */
+.page {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+  line-height: 1.6;
+  color: #1c1c1c;
+}
+
+/* ── Language toggle ───────────────────────────────────────────────────────── */
+html[lang="zh"] .lang-en { display: none; }
+html:not([lang="zh"]) .lang-zh { display: none; }
+
+.lang-toggle {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid #c0c8d4;
+  border-radius: 3px;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.lang-toggle:hover {
+  background: #f0f4fa;
+  border-color: #2255cc;
+  color: #2255cc;
+}
+
+/* The nav bar on every page (components/DayNav.tsx). Sticky, so the links and the language
+   toggle stay reachable while scrolling a long page; it slides away while scrolling down
+   and comes back on scroll up (.home-nav-hidden, toggled by DayNav). A page with a
+   non-white background sets --nav-bg on its wrapper (see .day1-lab). */
+.home-nav {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.85rem;
+  background: var(--nav-bg, #fff);
+  border: 1px solid #cfd6e1;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(28, 28, 28, 0.08);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.home-nav-hidden {
+  /* its own height plus the 0.5rem top gap, so it fully clears the viewport */
+  transform: translateY(calc(-100% - 0.75rem));
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-nav {
+    transition: none;
+  }
+}
+/* so an in-page #anchor jump doesn't land underneath the sticky bar */
+html {
+  scroll-padding-top: 3.5rem;
+}
+.home-nav a {
+  color: #2255cc;
+}
+.home-nav strong {
+  color: #1c1c1c;
+}
+
+.intro {
+  color: #444;
+  margin-bottom: 2rem;
+}
+/* A second nav row under DayNav, for a page that is split into several pages
+   (week 2 day 10's lab, week 4 day 19's notes). */
+.lab-subnav,
+.page-subnav {
+  margin: -0.6rem 0 1.25rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+.lab-subnav a,
+.page-subnav a {
+  color: #2255cc;
+}
+.lab-subnav strong,
+.page-subnav strong {
+  color: #1c1c1c;
+}
+
+/* ------------------------------------------------------------------ */
+/* home page — mirrors week1's index.html                              */
+/* ------------------------------------------------------------------ */
+.home-page {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 0 1.5rem 3rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+.home-page h1 {
+  font-size: 1.4rem;
+}
+.home-page ul {
+  padding-left: 1.2rem;
+}
+.home-page li {
+  margin-bottom: 0.6rem;
+}
+/* One <section> per week, each headed by the week title. The whole programme is on this
+   one page, so the week headings are what make it scannable. */
+.home-page h2 {
+  font-size: 1.05rem;
+  margin: 2.5rem 0 0.75rem;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 0.25rem;
+}
+.home-page .intro {
+  color: #444;
+  margin-bottom: 0;
+}
+/* A day that exists only in the outline, and the blurb under a general note — both are
+   secondary to the links they sit beneath. */
+.home-page .not-built {
+  color: #888;
+}
+
+/* ------------------------------------------------------------------ */
+/* rules that only some week1 days used                                */
+/* ------------------------------------------------------------------ */
+/* The "Put it all together" capstone wrapper on a notes/practice page (week1 days 2, 4, 5). */
+.capstone {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.25rem 1.25rem 1.25rem;
+  background: #fafafa;
+}
+
+/* "Syntax shape" label — the blue sibling of .tag-starter (week1 day 4 practice). */
+.tag-syntax {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #2255cc;
+}
+
+/* A lab's shared starter dataset is long enough to need its own scroll box rather than
+   pushing every task off the screen (week1 day 4 lab, week2 day 8). */
+.data-block pre {
+  max-height: 24rem;
+  overflow-y: auto;
+  white-space: pre;
+}
+
+/* A reference diagram or animation shipped as an image rather than drawn in markup — week 2
+   day 9 embeds Redux's own two data-flow gifs. White ground so a transparent asset still reads. */
+.diagram {
+  margin: 1.1rem 0 1.6rem;
+}
+.diagram img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+.diagram figcaption {
+  max-width: 720px;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* An embedded video — the same width and frame as .diagram, held at 16:9 so the player
+   scales with the column instead of needing fixed pixel dimensions. */
+.video-embed {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  margin: 1.1rem 0 1.6rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+}
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* A lab split into named parts — week1 day 3 groups syntax drills and problem solving. */
+.lab-page h2 {
+  font-size: 1.05rem;
+  margin: 2.75rem 0 1.1rem;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 0.25rem;
+}
+.lab-page h2:first-of-type {
+  margin-top: 1.75rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* lecture page — the live-demo canvas                                  */
+/* ------------------------------------------------------------------ */
+/* The canvas is otherwise empty by design; the heading is there so the page identifies
+   itself when it's on a projector next to the notes window. Same chrome as the other
+   page types so it doesn't read as a different kind of page. */
+.lecture-page h1 {
+  font-size: 1.4rem;
+  border-bottom: 3px solid #222;
+  padding-bottom: 0.3rem;
+  margin-bottom: 1.75rem;
+}
+
+/* A lecture page used as a walkthrough (day 32): section headings plus step-list timelines. */
+.lecture-guide h2 {
+  margin-top: 2.5rem;
+  border-bottom: 2px solid #4a6fa5;
+  padding-bottom: 0.3rem;
+}
+.lecture-guide .step-list ul {
+  margin: 0.4rem 0 1rem;
+}
+
+/* Day 34: a lecture page with tabs (one tab per case study), the selected tab kept in the address. */
+.case-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
+.case-tabs button {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #c9d3e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #33415c;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.case-tabs button.active {
+  background: #4a6fa5;
+  border-color: #4a6fa5;
+  color: #fff;
+  font-weight: 600;
+}
+.lecture-guide li.sub {
+  margin-left: 1.6rem;
+  list-style-type: circle;
+}
+.lecture-guide h3 {
+  margin-top: 1.9rem;
+  font-size: 1.05rem;
+}
+.case-legend {
+  font-size: 0.82rem;
+  color: #5b6b82;
+  margin: -0.4rem 0 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* notes page — mirrors week1's notes.html                             */
+/* ------------------------------------------------------------------ */
+.notes-page h1 {
+  margin: 0.2rem 0 0;
+}
+.notes-page h2 {
+  margin-top: 3rem;
+  border-bottom: 3px solid #222;
+  padding-bottom: 0.3rem;
+}
+.notes-page h3 {
+  margin-top: 1.75rem;
+}
+
+.lecture-header {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1.5rem;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0;
+}
+.subtitle {
+  color: #444;
+}
+
+.exec-summary {
+  background: #eef3ff;
+  border: 1px solid #c7d7f5;
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem 1.25rem;
+}
+.exec-summary h2 {
+  border-bottom-color: #2255cc;
+}
+.exec-summary li {
+  margin-bottom: 0.6rem;
+}
+/* Splits the essentials into "write this" vs "explain this" groups. */
+.exec-summary .compare-label {
+  margin-top: 1.2rem;
+  color: #2255cc;
+}
+.section-divider {
+  margin: 3.5rem 0 0;
+  border: none;
+  border-top: 3px dashed #ccc;
+}
+
+/* A lighter divider for steps WITHIN one h3 section (e.g. a step-by-step
+   worked example) — .section-divider's 3.5rem gap is sized for breaks
+   between major page sections, not sub-steps a few paragraphs apart. */
+.step-divider {
+  margin: 1.75rem 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.notes-page pre {
+  padding: 1rem 1.25rem;
+}
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.ref-table th,
+.ref-table td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #e2e2e2;
+}
+.ref-table th {
+  background: #f7f7f7;
+}
+
+/* A .ref-table where a row can be followed by a colSpan row holding its own
+   <details> dropdown (e.g. the attack-patterns table). The divider between
+   that row and its own dropdown is removed so the two read as one unit; the
+   dividers between separate entries are darkened so each unit still reads as
+   its own section. */
+.ref-table.expandable-rows td {
+  border-bottom: 1px solid #999;
+}
+.ref-table.expandable-rows tr.has-detail td {
+  border-bottom: none;
+}
+
+/* Lays a group of .example-tables out left-to-right with a gap, wrapping on
+   narrow screens — so a handful of small tables don't stack full-height. */
+.example-tables {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin: 0.75rem 0 1rem;
+}
+.example-tables .example-table {
+  margin: 0;
+}
+
+/* A small, fully-bordered, shrink-to-content table for a literal data example
+   (e.g. normalization's before/after rows) — deliberately NOT .ref-table's
+   full-width, bottom-border-only look, which is wrong for a handful of rows. */
+.example-table {
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+.example-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.example-table th,
+.example-table td {
+  border: 1px solid #d8d8d8;
+  padding: 0.25rem 0.65rem;
+  text-align: left;
+}
+.example-table th {
+  background: #f7f7f7;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* practice page — mirrors week1's practice.html                       */
+/* ------------------------------------------------------------------ */
+.practice-page h1 {
+  font-size: 1.4rem;
+  border-bottom: 3px solid #222;
+  padding-bottom: 0.3rem;
+}
+.practice-page .callout {
+  margin: 0 0 2rem;
+}
+.practice-page pre {
+  padding: 0.7rem 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* lab page — mirrors week1's lab.html                                 */
+/* ------------------------------------------------------------------ */
+/* Same chrome as the practice page (the task cards are shared), kept as its own
+   block rather than folded into .practice-page — page types stay scoped here. */
+.lab-page h1 {
+  font-size: 1.4rem;
+  border-bottom: 3px solid #222;
+  padding-bottom: 0.3rem;
+  margin-bottom: 1.75rem;
+}
+.lab-page pre {
+  padding: 0.7rem 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+.section-label {
+  margin: 2.5rem 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 0.3rem;
+}
+.section-note {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0.3rem 0 1.25rem;
+}
+.task-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+.task-list li {
+  margin-bottom: 0.35rem;
+}
+
+.tag-starter,
+.tag-examples {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #2255cc;
+}
+.tag-expected {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4caf50;
+  margin-top: 0.6rem;
+}
+.tag-challenge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b45309;
+}
+.tag-broken {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #d33;
+}
+.tag-predict {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7a4fc9;
+}
+
+/* task cards */
+.task {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+}
+.task-num {
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: #2255cc;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.task-body {
+  flex: 1 1 260px;
+}
+.task-body p {
+  margin: 0;
+}
+.task-sketch {
+  flex-shrink: 0;
+}
+.bonus {
+  color: #666;
+  font-size: 0.88rem;
+  margin-top: 0.5rem !important;
+}
+.challenge {
+  border-color: #f0d5ad;
+  background: #fffaf0;
+}
+.advanced {
+  border-color: #d8c7f0;
+  background: #fbf9ff;
+}
+.advanced .task-num {
+  background: #7a4fc9;
+}
+
+svg.sketch rect,
+svg.sketch circle {
+  fill: #eaf1fc;
+  stroke: #7ea6e0;
+  stroke-width: 1.5;
+}
+svg.sketch .fill-line {
+  fill: #cddcf3;
+  stroke: none;
+}
+svg.sketch text {
+  fill: #5b6b82;
+  font-family: system-ui, sans-serif;
+}
+svg.sketch .accent {
+  fill: #2255cc;
+  stroke: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* concepts page — mirrors week1's concepts.html                       */
+/* ------------------------------------------------------------------ */
+.concepts-page h1 {
+  font-size: 1.4rem;
+  border-bottom: 3px solid #222;
+  padding-bottom: 0.3rem;
+}
+.concepts-page h2 {
+  font-size: 1.05rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid #ddd;
+}
+.concepts-page pre {
+  margin: 0.75rem 0;
+}
+.tier-note {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+details {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  background: #fafafa;
+}
+details[open] {
+  background: #fff;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+summary::marker {
+  color: #2255cc;
+}
+.answer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #ddd;
+}
+.answer p {
+  margin: 0 0 0.6rem;
+}
+.answer p:last-child {
+  margin-bottom: 0;
+}
+.answer ul,
+.answer ol {
+  margin: 0 0 0.6rem;
+  padding-left: 1.2rem;
+}
+.answer li {
+  margin-bottom: 0.3rem;
+}
+.answer ul:last-child,
+.answer ol:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* shared boxes — callout / concept (week1's notes.html + practice.html) */
+/* ------------------------------------------------------------------ */
+.callout {
+  background: #fff7e0;
+  border-left: 4px solid #e8b400;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+/* A callout can be a div with several labeled <p>s (e.g. "Why it's X" +
+   "The new problem") instead of one plain paragraph — trim the outer gap. */
+.callout p:first-child {
+  margin-top: 0;
+}
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.concept {
+  background: #f3eefc;
+  border-left: 4px solid #8e5fd6;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+.concept-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #8e5fd6;
+  margin: 0 0 0.5rem;
+}
+.concept ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.concept li {
+  margin-bottom: 0.4rem;
+}
+.concept li:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* code blocks                                                          */
+/* ------------------------------------------------------------------ */
+/* Colors come from highlight.js's vs2015 theme (imported in main.tsx) plus the
+   VS Code Dark+ overrides below.
+   These rules only re-assert the week1 chrome the theme would otherwise override:
+   week1's #1c1c1c block background and its own padding, not the theme's #282c34
+   and 1em. */
+pre {
+  background: #1c1c1c;
+  color: #d4d4d4;
+  padding: 0.9rem 1.1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+pre code,
+pre code.hljs {
+  background: none;
+  padding: 0;
+  /* VS Code Dark+ default foreground */
+  color: #d4d4d4;
+}
+pre code.hljs {
+  display: block;
+  overflow-x: visible;
+}
+
+/* VS Code Dark+ palette, layered over highlight.js's shipped vs2015 base.
+   vs2015 already matches Dark+ on keyword/type/attr/name/literal; these are the
+   tokens where it differs — most visibly function names (gray -> yellow) and
+   comments, whose vs2015/atom-one-dark greens were too dim on #1c1c1c. */
+.hljs-comment,
+.hljs-quote,
+.hljs-doctag {
+  color: #6a9955;
+}
+.hljs-string,
+.hljs-meta .hljs-string {
+  color: #ce9178;
+}
+.hljs-number {
+  color: #b5cea8;
+}
+.hljs-title,
+.hljs-function,
+.hljs-title.function_ {
+  color: #dcdcaa;
+}
+.hljs-title.class_,
+.hljs-class {
+  color: #4ec9b0;
+}
+.hljs-variable,
+.hljs-variable.language_,
+.hljs-template-variable,
+.hljs-property,
+.hljs-params {
+  color: #9cdcfe;
+}
+.hljs-tag {
+  color: #808080;
+}
+.hljs-subst,
+.hljs-formula {
+  color: #d4d4d4;
+}
+.hljs-regexp,
+.hljs-template-tag {
+  color: #d16969;
+}
+.hljs-meta {
+  color: #569cd6;
+}
+
+/* correct/wrong line markers — applied by CodeBlock's `good`/`bad` props */
+pre .line-good,
+pre .line-bad {
+  display: block;
+  padding-left: 1.6em;
+  position: relative;
+  border-radius: 3px;
+}
+pre .line-good::before,
+pre .line-bad::before {
+  position: absolute;
+  left: 0.15em;
+  font-weight: bold;
+}
+pre .line-good {
+  background: rgba(76, 175, 80, 0.1);
+}
+pre .line-good::before {
+  content: "✓";
+  color: #4caf50;
+}
+pre .line-bad {
+  background: rgba(239, 83, 80, 0.1);
+}
+pre .line-bad::before {
+  content: "✗";
+  color: #ef5350;
+}
+/* <CodeBlock lineNumbers>: every line is its own block. When the block also has ✓/✗ marks,
+   every line gets the marks' left padding so the numbers stay aligned; without marks
+   there's no glyph column to reserve. */
+pre.line-numbers .line {
+  display: block;
+  position: relative;
+}
+pre.line-numbers.has-marks .line {
+  padding-left: 1.6em;
+}
+pre .ln {
+  display: inline-block;
+  width: 2ch;
+  margin-right: 0.9em;
+  text-align: right;
+  color: #6e7681;
+  user-select: none;
+}
+
+/* interview-frequency markers on concepts questions */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.35rem;
+}
+.badge-hot {
+  background: #ffe1d6;
+  color: #b5480a;
+}
+.badge-rote {
+  background: #e0e0e0;
+  color: #555;
+}
+
+/* ------------------------------------------------------------------ */
+/* two snippets side by side — a wrong/right comparison                */
+/* ------------------------------------------------------------------ */
+/* Only for short-line comparisons (indentation, line breaks), where halving the width
+   costs nothing. Anything with real line length still goes in a single full-width block —
+   that's why .code-demo-pair above stopped being two columns. Collapses to one column
+   below ~600px. */
+.code-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+/* grid children default to min-width:auto, which would let a long line stretch the column
+   instead of scrolling inside its own <pre> */
+.code-compare > div {
+  min-width: 0;
+}
+.code-compare pre {
+  margin: 0;
+  font-size: 0.82rem;
+}
+/* a pair of whole small files (day 21's coverage example) needs a few more characters
+   per line than the default compare size allows */
+.code-compare.tight pre {
+  font-size: 0.74rem;
+}
+.compare-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.35rem;
+}
+.compare-bad {
+  color: #d33;
+}
+.compare-good {
+  color: #3d8b40;
+}
+
+/* ------------------------------------------------------------------ */
+/* a vertical step timeline — one short snippet per step (day 21's TDD)  */
+/* ------------------------------------------------------------------ */
+/* Each <li> is a step: a colored dot on a connecting rail, a one-line title, then its
+   snippet. The color modifier says which phase the step is in. */
+.step-list {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+}
+.step-list > li {
+  position: relative;
+  margin-left: 0.5rem;
+  padding: 0 0 0.25rem 1.5rem;
+  border-left: 2px solid #e3e7ee;
+}
+.step-list > li:last-child {
+  border-left-color: transparent;
+}
+.step-list > li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--step-color);
+}
+.step-red {
+  --step-color: #d9534f;
+}
+.step-green {
+  --step-color: #3d8b40;
+}
+.step-blue {
+  --step-color: #4a6fa5;
+}
+.step-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+}
+.step-tag {
+  margin-right: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--step-color);
+}
+.step-list pre {
+  margin: 0 0 1.1rem;
+  font-size: 0.82rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* week2-only: code + live rendered React result, side by side         */
+/* ------------------------------------------------------------------ */
+/* Code above, its rendered result directly below, joined into one card. This used to be
+   two side-by-side columns, but half of an already-narrow page left every snippet
+   horizontally scrolling — and the demo is the less important half of the pair. */
+.code-demo-pair {
+  margin: 0.75rem 0 1.5rem;
+}
+.code-demo-pair pre {
+  margin: 0;
+  border-radius: 6px 6px 0 0;
+}
+.demo-result {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.85rem 1.1rem;
+  background: #fafafa;
+}
+/* joined to the snippet above it; a standalone .demo-result (day 7's live todo) keeps
+   its own full border and corners */
+.code-demo-pair .demo-result {
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+.demo-result-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #888;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+/* A demo that sits inside a white .task card (the practice page's "Build it" demos)
+   needs more separation than the plain #fafafa-on-white .demo-result gives it — a faint
+   blue tint and a blue-grey border, still quieter than the card itself. */
+.demo-result.demo-live {
+  margin-top: 0.75rem;
+  border-color: #bed0ec;
+  background: #f4f8fe;
+}
+.demo-result.demo-live .demo-result-label {
+  color: #5b6b82;
+}
+
+/* week2-only: live Todo List capstone demo (day 7) */
+.todo-app {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  background: #fff;
+}
+.todo-form-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+.todo-form-row input[type="text"],
+.todo-form-row select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+.todo-form-row button {
+  padding: 0.4rem 0.9rem;
+  border-radius: 4px;
+  border: 1px solid #2255cc;
+  background: #2255cc;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.todo-form-row button.secondary {
+  background: #fff;
+  color: #2255cc;
+}
+.todo-error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  margin: -0.3rem 0 0.75rem;
+}
+.todo-item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+.todo-item-row:last-child {
+  border-bottom: none;
+}
+.todo-priority {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.todo-priority-low {
+  background: #e5f6e5;
+  color: #2e7d32;
+}
+.todo-priority-medium {
+  background: #fff4d6;
+  color: #9a6b00;
+}
+.todo-priority-high {
+  background: #fde2e1;
+  color: #c0392b;
+}
+.todo-item-title {
+  flex: 1;
+}
+.todo-item-actions button {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+.todo-empty {
+  color: #888;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* notes page — parts inside the Full Walkthrough                      */
+/* ------------------------------------------------------------------ */
+/* A day whose walkthrough is long enough to need grouping (day 11 runs from npm through
+   idempotency) splits it into named Parts. The part heading is an <h3> that reads as a
+   divider, and the topics under it drop to <h4>. Days that don't need grouping keep using
+   plain <h3> topics and never see these rules. */
+.notes-page h3.part {
+  margin-top: 3rem;
+  background: #f2f5fb;
+  border-left: 4px solid #4a6fa5;
+  border-radius: 0 6px 6px 0;
+  padding: 0.55rem 0.9rem;
+  font-size: 1.12rem;
+}
+.notes-page h3.part:first-of-type {
+  margin-top: 1.5rem;
+}
+/* Class-scoped, not a bare `.notes-page h4`: day 1's notes already use <h4> for its own
+   sub-headings, and a blanket element rule would silently restyle that page too. */
+.notes-page h4.topic {
+  margin: 1.9rem 0 0.6rem;
+  font-size: 1rem;
+  color: #1f3350;
+}
+/* A topic that needs to read as its own block (day 21's four test types): a tinted bar, like
+   a small h3.part, so the sections are easy to tell apart while scrolling. */
+.notes-page h4.topic.topic-bar {
+  margin-top: 2.4rem;
+  background: #f2f5fb;
+  border-left: 4px solid #4a6fa5;
+  border-radius: 0 6px 6px 0;
+  padding: 0.4rem 0.8rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* day 11 — simplified mock of the browser DevTools Network tab        */
+/* ------------------------------------------------------------------ */
+/* The Network tab is the single most useful debugging surface for an API, and describing
+   it in prose is what students skip. This is a static picture of it — no buttons, no
+   interactivity — with numbered markers keyed to the legend underneath, so "where do I
+   read the status code" is answered by looking rather than reading. */
+.netmock {
+  border: 1px solid #c7cdd4;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1rem 0 0.75rem;
+  background: #fff;
+  font-size: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.netmock-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #eef0f2;
+  border-bottom: 1px solid #c7cdd4;
+  padding: 0.35rem 0.6rem;
+}
+.netmock-bar span {
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  color: #5a6470;
+  font-size: 0.75rem;
+}
+.netmock-bar span.is-active {
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #c7cdd4;
+}
+.netmock-bar span.netmock-filter {
+  margin-left: auto;
+  background: #dbe6f6;
+  color: #2b4c7e;
+}
+.netmock-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+.netmock-list th,
+.netmock-list td {
+  text-align: left;
+  padding: 0.35rem 0.7rem;
+  border-bottom: 1px solid #edeff1;
+  white-space: nowrap;
+}
+.netmock-list th {
+  background: #f7f8f9;
+  color: #5a6470;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.netmock-list tr.is-selected td {
+  background: #dbe6f6;
+  font-weight: 600;
+}
+.netmock-ok {
+  color: #1b7f3b;
+}
+.netmock-err {
+  color: #c62828;
+}
+.netmock-detail {
+  border-top: 1px solid #c7cdd4;
+}
+.netmock-tabs {
+  display: flex;
+  gap: 0.25rem;
+  background: #f7f8f9;
+  border-bottom: 1px solid #e2e5e8;
+  padding: 0.3rem 0.6rem;
+}
+.netmock-tabs span {
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #5a6470;
+}
+.netmock-tabs span.is-active {
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #c7cdd4;
+}
+.netmock-pane {
+  padding: 0.6rem 0.8rem 0.8rem;
+}
+.netmock-pane + .netmock-pane {
+  border-top: 1px dashed #dfe3e7;
+}
+.netmock-section {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8a929b;
+  font-weight: 700;
+}
+.netmock-kv {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.12rem 0;
+  line-height: 1.5;
+}
+.netmock-kv > span:first-child {
+  color: #5a6470;
+  min-width: 11rem;
+  flex-shrink: 0;
+}
+.netmock-kv > span:last-child {
+  color: #1a1a1a;
+  word-break: break-all;
+}
+/* This is a <pre>, so it inherits the dark global code-block chrome and
+   `.notes-page pre`'s padding. Scoping under .netmock raises specificity above both —
+   a plain `.netmock-body` rule loses the padding fight and the block renders oversized. */
+.netmock .netmock-body {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  background: #f7f8f9;
+  border: 1px solid #e2e5e8;
+  border-radius: 4px;
+  color: #1a1a1a;
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* the numbered markers that tie a spot in the mock to the legend below it */
+.netmark {
+  display: inline-block;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  line-height: 1.15rem;
+  text-align: center;
+  border-radius: 50%;
+  background: #4a6fa5;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
+  margin-right: 0.35rem;
+  flex-shrink: 0;
+}
+.netmock-legend {
+  margin: 0 0 1.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+.netmock-legend li {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+@media (max-width: 620px) {
+  .netmock {
+    font-size: 0.72rem;
+  }
+  .netmock-kv {
+    flex-direction: column;
+    gap: 0;
+  }
+  .netmock-kv > span:first-child {
+    min-width: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* week 3 lecture console — the instructor's live API harness.          */
+/* Not student material: these pages call the OMS backend during the    */
+/* lecture so a route can be written and then hit on the projector.     */
+/* Sized larger than the rest of the app because it IS the projector.   */
+/* ------------------------------------------------------------------ */
+.lecture-console {
+  max-width: 1100px;
+}
+.lecture-console h2 {
+  font-size: 1.05rem;
+  margin: 2.25rem 0 0.35rem;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.3rem;
+}
+.console-intro {
+  margin: 0 0 0.9rem;
+  color: #5a6470;
+  font-size: 0.9rem;
+}
+
+/* --- which server, and is it up ----------------------------------- */
+.base-url-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  background: #f7f8f9;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.base-url-bar label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #5a6470;
+}
+.base-url-bar input {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+  min-width: 15rem;
+}
+.base-url-bar button {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #c7cdd4;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.health-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #bbb;
+  flex-shrink: 0;
+}
+.health-dot.is-up {
+  background: #1d9d52;
+}
+.health-dot.is-down {
+  background: #cc2b2b;
+}
+.health-text {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+/* --- preset buttons ------------------------------------------------ */
+.api-console {
+  margin-bottom: 0.5rem;
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0.5rem;
+}
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  background: #fff;
+  border: 1px solid #c7cdd4;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.preset-btn:hover {
+  border-color: #2255cc;
+  background: #f5f8ff;
+}
+.preset-method {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  color: #fff;
+  background: #5a6470;
+}
+.method-get .preset-method {
+  background: #1d7d4d;
+}
+.method-post .preset-method {
+  background: #2255cc;
+}
+.method-patch .preset-method,
+.method-put .preset-method {
+  background: #b5761a;
+}
+.method-delete .preset-method {
+  background: #cc2b2b;
+}
+.preset-note {
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #f5f8ff;
+  border-left: 3px solid #2255cc;
+  font-size: 0.85rem;
+  color: #1c1c1c;
+}
+
+/* --- request form beside the response ------------------------------ */
+.console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.request-line {
+  display: flex;
+  gap: 0.4rem;
+}
+.request-line select,
+.request-line input {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+}
+.request-line input {
+  flex: 1;
+  min-width: 0;
+}
+.send-btn {
+  padding: 0.4rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  background: #2255cc;
+  border: 1px solid #2255cc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.send-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5a6470;
+}
+.request-form textarea {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+/* --- the response -------------------------------------------------- */
+.resp-panel {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+  padding: 0.65rem 0.8rem;
+  min-height: 7rem;
+}
+.resp-panel.is-ok {
+  border-color: #1d9d52;
+  background: #f2fbf5;
+}
+.resp-panel.is-client-error {
+  border-color: #b5761a;
+  background: #fdf8ef;
+}
+.resp-panel.is-server-error,
+.resp-panel.is-dead {
+  border-color: #cc2b2b;
+  background: #fdf3f3;
+}
+.resp-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+}
+.resp-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.45rem;
+}
+.resp-status {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  line-height: 1;
+}
+.is-ok .resp-status {
+  color: #1d7d4d;
+}
+.is-client-error .resp-status {
+  color: #b5761a;
+}
+.is-server-error .resp-status,
+.is-dead .resp-status {
+  color: #cc2b2b;
+}
+.resp-ms {
+  font-size: 0.85rem;
+  color: #5a6470;
+}
+.resp-body {
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.resp-waiting {
+  margin: 0;
+  color: #888;
+  font-size: 0.85rem;
+}
+.resp-hint {
+  font-size: 0.85rem;
+}
+.resp-hint p {
+  margin: 0.3rem 0;
+  color: #5a6470;
+}
+.resp-hint pre {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  color: #cc2b2b;
+  white-space: pre-wrap;
+}
+
+/* --- per-day demo widgets ------------------------------------------ */
+.demo-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+}
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.demo-actions button {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid #c7cdd4;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.demo-actions button:hover:not(:disabled) {
+  border-color: #2255cc;
+  background: #f5f8ff;
+}
+.demo-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.demo-hint {
+  margin: 0.75rem 0 0;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* --- the event-loop race bars --------------------------------------- */
+.race-bars {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.race-row {
+  display: grid;
+  grid-template-columns: 17rem 1fr 4.5rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+.race-label {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.78rem;
+  color: #1c1c1c;
+}
+.race-track {
+  height: 1.15rem;
+  background: #f0f1f3;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.race-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.25s ease-out;
+}
+.race-fill.is-slow {
+  background: #5a6470;
+}
+.race-fill.is-stalled {
+  background: #cc2b2b;
+}
+.race-fill.is-fast {
+  background: #1d9d52;
+}
+.race-ms {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  text-align: right;
+  color: #5a6470;
+}
+.race-verdict {
+  margin: 0.9rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+.race-verdict.is-bad {
+  background: #fdf3f3;
+  border-left: 3px solid #cc2b2b;
+}
+.race-verdict.is-good {
+  background: #f2fbf5;
+  border-left: 3px solid #1d9d52;
+}
+
+/* --- the idempotency attempt log ------------------------------------ */
+.attempt-list {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.attempt-list li {
+  display: grid;
+  grid-template-columns: 2.2rem 3.5rem 1fr 4.5rem;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.87rem;
+  background: #fafafa;
+  border-left: 3px solid #c7cdd4;
+}
+.attempt-list li.is-ok {
+  background: #f2fbf5;
+  border-left-color: #1d9d52;
+}
+.attempt-list li.is-error {
+  background: #fdf3f3;
+  border-left-color: #cc2b2b;
+}
+.attempt-n {
+  color: #888;
+  font-size: 0.8rem;
+}
+.attempt-status {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-weight: 700;
+}
+.attempt-ms {
+  text-align: right;
+  font-size: 0.78rem;
+  color: #888;
+}
+.attempt-detail code {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .console-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .race-row {
+    grid-template-columns: 10rem 1fr 4rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* day 14 lecture — offset vs. cursor pagination (#demo-pagination)      */
+/* ------------------------------------------------------------------ */
+.pager-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+.pager-panel h2 code {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #5a6470;
+}
+.pager-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+.pager-controls button {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #c7cdd4;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.pager-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pager-controls button.is-current {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.pager-controls input {
+  width: 6.5rem;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+}
+.pager-gap {
+  color: #888;
+}
+.pager-no-jump {
+  color: #8a5a00;
+  background: #fff7e0;
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  min-height: 1.9rem;
+}
+.pager-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.8rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.pager-error {
+  color: #cc2b2b;
+  font-size: 0.8rem;
+}
+.pager-note {
+  margin: 0.1rem 0 0.4rem;
+  font-size: 0.78rem;
+  color: #5a6470;
+}
+
+/* elapsed-time label: green fast, yellow in between, red slow */
+.elapsed-badge,
+.history-chip {
+  display: inline-block;
+  border-radius: 999px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.elapsed-badge {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+}
+.history-chip {
+  padding: 0.05rem 0.5rem;
+  margin: 0 0.25rem 0.25rem 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.elapsed-badge.is-fast,
+.history-chip.is-fast {
+  background: #e3f6e8;
+  color: #1a7a35;
+}
+.elapsed-badge.is-medium,
+.history-chip.is-medium {
+  background: #fff3c4;
+  color: #8a6200;
+}
+.elapsed-badge.is-slow,
+.history-chip.is-slow {
+  background: #fde4e4;
+  color: #b3261e;
+}
+
+.pager-table-wrap {
+  position: relative;
+}
+.pager-table-wrap.is-loading table {
+  opacity: 0.35;
+}
+.pager-table {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.pager-table th,
+.pager-table td {
+  padding: 0.25rem 0.5rem;
+}
+.pager-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5rem;
+}
+.pager-history {
+  font-size: 0.75rem;
+  color: #5a6470;
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid #d5dae0;
+  border-top-color: #2255cc;
+  border-radius: 50%;
+  animation: pager-spin 0.7s linear infinite;
+}
+.spinner-lg {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-width: 3px;
+}
+@keyframes pager-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .pager-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* day 14 lecture — shown instead of the pagers when the backend check fails */
+.backend-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.backend-banner.is-checking {
+  justify-content: flex-start;
+  background: #f7f8f9;
+  border: 1px solid #ddd;
+  color: #5a6470;
+}
+.backend-banner.is-down {
+  background: #fde4e4;
+  border: 1px solid #f0b4b0;
+  border-left: 4px solid #b3261e;
+  color: #7a1a14;
+}
+.backend-banner button {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #b3261e;
+  background: #fff;
+  color: #b3261e;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* day 14 lecture — tabs, run toolbar, SQL snippet, comparison bars */
+.demo-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid #222;
+  margin: -0.75rem 0 1rem;
+}
+.demo-tabs button {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #ddd;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: #f7f8f9;
+  color: #5a6470;
+  cursor: pointer;
+}
+.demo-tabs button.is-active {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+.demo-toolbar button {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #c7cdd4;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.demo-toolbar button.is-current {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.demo-toolbar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.demo-toolbar button.demo-run-both {
+  background: #2255cc;
+  border-color: #2255cc;
+  color: #fff;
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+.demo-toolbar input {
+  width: 6rem;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+}
+.demo-sql {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.9rem;
+  margin: 0 0 0.6rem;
+  white-space: pre-wrap;
+}
+.pager-more {
+  color: #888;
+  font-style: italic;
+}
+
+.speed-compare {
+  border: 1px solid #e2e2e2;
+  border-radius: 6px;
+  padding: 0.75rem 1rem 0.25rem;
+  margin-bottom: 1.25rem;
+}
+.speed-compare-row {
+  display: grid;
+  grid-template-columns: 16rem 1fr 5.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.speed-compare-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.speed-compare-label small {
+  font-weight: 400;
+  color: #888;
+}
+.speed-compare-track {
+  background: #f1f3f5;
+  border-radius: 4px;
+  height: 1.1rem;
+}
+.speed-compare-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+.speed-compare-bar.is-fast {
+  background: #3fae5a;
+}
+.speed-compare-bar.is-medium {
+  background: #e0b000;
+}
+.speed-compare-bar.is-slow {
+  background: #d9443a;
+}
+.speed-compare-ratio {
+  font-size: 0.95rem;
+  margin: 0.25rem 0 0.5rem;
+}
+.elapsed-badge {
+  justify-self: end;
+}
+
+/* ------------------------------------------------------------------ */
+/* day 16 lecture — login/signup pages and the token viewer            */
+/* ------------------------------------------------------------------ */
+.auth-card {
+  max-width: 26rem;
+}
+.auth-card h3 {
+  margin: 0 0 0.75rem;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5a6470;
+}
+.auth-form input {
+  font-size: 0.95rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+}
+.auth-card > .send-btn {
+  width: 100%;
+}
+.auth-divider {
+  margin: 0.75rem 0;
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+}
+.auth-google {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 1rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1c1c1c;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.auth-google:hover {
+  border-color: #2255cc;
+  background: #f5f8ff;
+}
+.auth-error {
+  margin: 0.75rem 0 0;
+  color: #cc2b2b;
+  font-size: 0.88rem;
+}
+.auth-seeds {
+  margin-top: 1rem;
+}
+.auth-seeds .demo-actions button {
+  font-size: 0.78rem;
+  font-weight: 400;
+  padding: 0.25rem 0.5rem;
+}
+.auth-switch {
+  margin-top: 1rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2255cc;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.auth-check {
+  flex-direction: row !important;
+  align-items: center;
+  font-weight: 400 !important;
+}
+.auth-sent-header {
+  font-size: 0.78rem;
+  color: #5a6470;
+  word-break: break-all;
+}
+.auth-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.75rem;
+  background: #f2fbf5;
+  border: 1px solid #1d9d52;
+  border-radius: 6px;
+}
+.auth-status span {
+  flex: 1;
+}
+.auth-status button {
+  padding: 0.3rem 0.7rem;
+  background: #fff;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* The three parts of a JWT, coloured the way jwt.io colours them. */
+.token-panel {
+  margin: 1rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.token-raw {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.token-header {
+  color: #d63aff;
+}
+.token-payload {
+  color: #0070b8;
+}
+.token-signature {
+  color: #00a37a;
+}
+.token-decoded {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.token-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #5a6470;
+}
+@media (max-width: 700px) {
+  .token-decoded {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* day 15 lecture — S3 upload demo                                     */
+/* ------------------------------------------------------------------ */
+.upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.upload-row select {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+}
+.upload-steps {
+  margin: 1rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.upload-steps li.is-pending {
+  color: #999;
+}
+.upload-steps li.is-running {
+  color: #1c1c1c;
+  font-weight: 600;
+}
+.upload-steps li.is-ok::marker {
+  content: "✓ ";
+  color: #1d9d52;
+}
+.upload-steps li.is-error {
+  color: #cc2b2b;
+  font-weight: 600;
+}
+
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.image-gallery-card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.6rem;
+  text-align: center;
+  background: #fff;
+}
+.image-gallery-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.image-gallery-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f3f5;
+  color: #999;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+.image-gallery-name {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.image-gallery-price {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: #5a6470;
+}
+
+/* ------------------------------------------------------------------ */
+/* day 18 lecture — the same checkout, sync and async side by side     */
+/* ------------------------------------------------------------------ */
+.co-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.co-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+}
+.co-pill::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #3d8b40;
+}
+.co-pill.is-down {
+  background: #fde4e4;
+  border-color: #f0b4b0;
+  color: #7a1a14;
+}
+.co-pill.is-down::before {
+  background: #b3261e;
+}
+.co-pill.is-off {
+  border-style: dashed;
+  color: #888;
+}
+.co-pill.is-off::before {
+  background: #bbb;
+}
+.co-stock {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: #5a6470;
+}
+
+.co-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.co-controls-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.co-seg {
+  display: inline-flex;
+}
+.co-seg button {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  border: 1px solid #b8c0cc;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+.co-seg button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.co-seg button:last-child {
+  border-radius: 0 4px 4px 0;
+  border-left: 0;
+}
+.co-seg button.is-active {
+  background: #2255cc;
+  border-color: #2255cc;
+  color: #fff;
+}
+.co-seg button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .co-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.co-panel {
+  border: 1px solid #ddd;
+  border-top-width: 4px;
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem 1.1rem;
+  background: #fff;
+}
+.co-panel.is-sync {
+  border-top-color: #c0392b;
+}
+.co-panel.is-async {
+  border-top-color: #3d8b40;
+}
+.lecture-console .co-panel h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 1.15rem;
+}
+.co-endpoint {
+  margin: 0.2rem 0 0.4rem;
+}
+.co-how {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  color: #5a6470;
+  min-height: 3.6em;
+}
+.co-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.co-form select {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.88rem;
+}
+.co-secondary {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  border: 1px solid #b8c0cc;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+.co-secondary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.co-timer {
+  min-height: 6rem;
+  margin: 1rem 0 0.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background: #f7f8f9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.co-time {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.co-time.is-waiting,
+.co-time.is-sync {
+  color: #b3261e;
+}
+.co-time.is-async {
+  color: #2e7d32;
+}
+.co-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #5a6470;
+}
+.co-error {
+  color: #7a1a14;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.co-orders {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.co-order {
+  border: 1px solid #e6e8eb;
+  border-radius: 5px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+}
+.co-order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+.co-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.co-step {
+  padding: 0.12rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+}
+.co-step.is-done {
+  background: #e6f4e6;
+  color: #256029;
+}
+.co-step.is-pending {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+.co-refresh {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  border: 1px solid #b8c0cc;
+  border-radius: 999px;
+  background: #fff;
+  color: #5a6470;
+  cursor: pointer;
+}
+
+/* day 18 lecture — the "how does this store work" explainer above the panels */
+.co-flow {
+  margin: 0.5rem 0 1.25rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: #fbfcfd;
+  padding: 0.6rem 1rem 0.9rem;
+}
+.co-flow > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.co-flow-facts {
+  margin: 0.6rem 0 0.9rem;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  color: #3a4350;
+}
+.co-flow-facts li + li {
+  margin-top: 0.2rem;
+}
+.co-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (max-width: 900px) {
+  .co-flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.co-flow-col {
+  border-top: 3px solid #ccc;
+  padding-top: 0.5rem;
+  min-width: 0;
+}
+.co-flow-col.is-sync {
+  border-top-color: #c0392b;
+}
+.co-flow-col.is-async {
+  border-top-color: #3d8b40;
+}
+.co-flow-col h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+.co-flow-col svg {
+  width: 100%;
+  height: auto;
+}
+.co-calls {
+  margin: 0.4rem 0 0;
+  padding-left: 1.3rem;
+  font-size: 0.84rem;
+}
+.co-calls li {
+  margin-bottom: 0.4rem;
+}
+.co-calls li > code {
+  display: inline-block;
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+.co-calls li > span {
+  color: #4a5361;
+}
+.co-flow-helpers {
+  margin: 0.9rem 0 0;
+  font-size: 0.8rem;
+  color: #5a6470;
+}
+
+/* ------------------------------------------------------------------ */
+/* day 19 lecture — GraphQL demo (real pages) and real-time demo        */
+/* ------------------------------------------------------------------ */
+.lecture-demo-links {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.gq-back {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+.gq-how {
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+  color: #5a6470;
+  min-height: 3.6em;
+}
+.lecture-console h3.gq-sub {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1rem;
+}
+.gq-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+}
+.gq-toolbar-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3a4350;
+}
+.gq-sim {
+  flex: 1 1 18rem;
+  font-size: 0.78rem;
+  color: #6a7380;
+}
+.gq-metricbar {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: #f7f8f9;
+  border: 1px solid #e6e8eb;
+  border-radius: 6px;
+}
+.gq-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.gq-metrics > div {
+  display: flex;
+  flex-direction: column;
+}
+.gq-big {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.gq-big.is-running {
+  color: #b3261e;
+}
+.gq-label {
+  font-size: 0.75rem;
+  color: #5a6470;
+}
+.gq-error {
+  color: #7a1a14;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.gq-details {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+}
+.gq-details > summary {
+  cursor: pointer;
+  color: #2255cc;
+}
+.gq-details pre {
+  font-size: 0.74rem;
+}
+
+/* the network waterfall: one bar per request, on a shared timeline */
+/* Fixed height, scrolling inside: the page below never jumps as requests land. */
+.net {
+  margin-top: 0.6rem;
+  height: 6.2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 0.3rem;
+}
+.net-empty {
+  margin: auto;
+  font-size: 0.75rem;
+  color: #8a93a0;
+}
+.net-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+}
+.net-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #3a4350;
+}
+.net-label code {
+  font-size: 0.68rem;
+}
+.net-track {
+  position: relative;
+  height: 0.7rem;
+  background: #fff;
+  border-radius: 2px;
+}
+.net-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: #7ea6e0;
+}
+.net-bar.is-catalog {
+  background: #d98b8b;
+}
+.net-bar.is-shipping {
+  background: #e8a060;
+}
+.net-bar.is-aggregator {
+  background: #3d8b40;
+}
+.net-bar.is-reviews,
+.net-bar.is-content {
+  background: #8e5fd6;
+}
+.net-size {
+  text-align: right;
+  color: #5a6470;
+  font-variant-numeric: tabular-nums;
+}
+
+/* device frames */
+.ui-browser {
+  border: 1px solid #c9ced6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.ui-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  background: #f1f3f5;
+  border-bottom: 1px solid #dfe3e8;
+}
+.ui-dots {
+  width: 2.6rem;
+  height: 0.6rem;
+  background: radial-gradient(circle, #e06c60 0 0.28rem, transparent 0.3rem) 0 0 / 0.9rem 0.6rem repeat-x;
+}
+.ui-url {
+  flex: 1;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  color: #5a6470;
+  background: #fff;
+  border-radius: 999px;
+}
+.ui-browser-body {
+  min-height: 18rem;
+  padding: 1rem 1.2rem 1.2rem;
+}
+.ui-phone {
+  width: 21rem;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 10px solid #1c1c1c;
+  border-radius: 2rem;
+  overflow: hidden;
+  background: #fff;
+}
+.ui-phone-notch {
+  width: 6rem;
+  height: 0.9rem;
+  margin: 0 auto;
+  background: #1c1c1c;
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+.ui-phone-body {
+  min-height: 26rem;
+  padding: 0.6rem 0.9rem 1rem;
+  font-size: 0.85rem;
+}
+.lecture-console h3.ui-page-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.1rem;
+}
+.ui-empty,
+.ui-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 19rem; /* about the loaded page's height, so it doesn't jump either */
+  color: #8a93a0;
+  font-size: 0.9rem;
+}
+.ui-card {
+  position: relative;
+  padding: 0.9rem 1rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.ui-card h4,
+.acct-mobile h4,
+.rv h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.ui-tag {
+  position: absolute;
+  top: -0.65rem;
+  right: 0.8rem;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #2b4a80;
+  background: #eef3ff;
+  border: 1px solid #7ea6e0;
+  border-radius: 999px;
+}
+.ui-muted {
+  color: #6a7380;
+  margin: 0.1rem 0;
+}
+.ui-stars {
+  color: #c98a00;
+  letter-spacing: 0.05em;
+}
+.ui-pill {
+  flex-shrink: 0;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  color: #256029;
+  background: #eef8ee;
+  border: 1px solid #7dbb7d;
+}
+.ui-pill.is-in_transit,
+.ui-pill.is-preparing {
+  color: #8a5a00;
+  background: #fff4e0;
+  border-color: #e8b400;
+}
+.ui-thumb {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 6px;
+  background: #e9eef7;
+  border: 1px solid #c6d3ea;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6a7f9f;
+}
+
+/* My Account */
+.acct {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .acct {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.acct-left {
+  display: grid;
+  gap: 1.1rem;
+}
+.acct-reviews,
+.acct-orders ul,
+.acct-mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.acct-reviews li {
+  margin: 0.35rem 0;
+  font-size: 0.86rem;
+}
+.acct-orders li,
+.acct-mobile li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #eef0f3;
+}
+.acct-orders li:last-child,
+.acct-mobile li:last-child {
+  border-bottom: 0;
+}
+.acct-order-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.88rem;
+}
+.acct-mobile-hi {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+.acct-mobile-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+.acct-mobile-link {
+  margin: 0.8rem 0 0;
+  color: #2255cc;
+}
+
+.rt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+}
+.rt-stats {
+  font-size: 0.78rem;
+  color: #5a6470;
+}
+.rt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .rt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rt-panel {
+  border-top-color: #8e5fd6;
+}
+.rt-panel.is-wide {
+  grid-column: 1 / -1;
+}
+.rt-section {
+  margin: 2rem 0 0.25rem;
+  font-size: 1.15rem;
+}
+.rt-counters {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 0.82rem;
+  color: #5a6470;
+}
+.rt-metrics {
+  display: flex;
+  gap: 2rem;
+  margin: 0.3rem 0 0.5rem;
+}
+.rt-metrics span {
+  display: block;
+  font-size: 0.75rem;
+  color: #5a6470;
+}
+.rt-metrics strong {
+  font-size: 1.6rem;
+}
+.rt-spark {
+  display: block;
+  width: 100%;
+  height: 62px;
+  background: #f7f9fc;
+  border-radius: 4px;
+}
+.rt-feed {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+  font-size: 0.85rem;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+.rt-feed li {
+  padding: 0.2rem 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+.rt-late {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  color: #8a5a00;
+}
+.rt-empty {
+  color: #888;
+}
+.rt-score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0.3rem 0 0.5rem;
+}
+.rt-score strong {
+  font-size: 1.8rem;
+}
+.rt-score em {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+.rt-online {
+  margin: 0.2rem 0;
+  font-size: 0.82rem;
+  color: #3d8b40;
+}
+.rt-typing {
+  min-height: 1.1em;
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #888;
+}
+.rt-chat {
+  margin-top: 0.6rem;
+  border: 1px solid #e6e8eb;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+}
+.rt-chat ul {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  max-height: 9rem;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+.rt-chat li {
+  padding: 0.15rem 0;
+}
+.rt-chat li.is-me {
+  color: #2b4a80;
+}
+.rt-chat form {
+  display: flex;
+  gap: 0.5rem;
+}
+.rt-chat input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.88rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* final evaluation questions — one long page with a sticky side tracker */
+/* ------------------------------------------------------------------ */
+/* The content column keeps the usual .page width; the tracker sits in a rail to its left
+   and only appears once the window is wide enough to hold both. */
+.eval-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.eval-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .eval-layout {
+    grid-template-columns: 240px minmax(0, 780px);
+    justify-content: center;
+    column-gap: 2rem;
+  }
+  .eval-toc {
+    display: block;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 2rem 0 2rem 1rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+  }
+  .eval-layout .eval-page {
+    margin: 0;
+  }
+}
+.eval-toc-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+}
+.eval-progress {
+  height: 3px;
+  margin-bottom: 0.75rem;
+  border-radius: 2px;
+  background: #e6e9ef;
+  overflow: hidden;
+}
+.eval-progress-fill {
+  height: 100%;
+  background: #2255cc;
+}
+.eval-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid #e6e9ef;
+}
+.eval-toc a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-left: -2px;
+  padding: 0.3rem 0.6rem;
+  border-left: 2px solid transparent;
+  color: #555;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.eval-toc a:hover {
+  color: #2255cc;
+}
+.eval-toc a.active {
+  border-left-color: #2255cc;
+  color: #2255cc;
+  font-weight: 600;
+  background: #f0f4fa;
+}
+.eval-toc-count {
+  color: #aaa;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-page section {
+  scroll-margin-top: 1rem;
+}
+.eval-page h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 3rem 0 0.75rem;
+  border-bottom: 2px solid #222;
+  padding-bottom: 0.25rem;
+  font-size: 1.3rem;
+}
+.eval-section-count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #888;
+}
+.eval-page h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1rem;
+  color: #2255cc;
+}
+.eval-questions {
+  padding-left: 2.2rem;
+}
+.eval-questions > li {
+  margin-bottom: 0.45rem;
+}
+.eval-questions > li::marker {
+  color: #999;
+  font-variant-numeric: tabular-nums;
+}
+.eval-followups {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+  list-style: circle;
+  color: #555;
+  font-size: 0.93rem;
+}
+.eval-example {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid #ccc;
+  background: #fafafa;
+  font-size: 0.92rem;
+}
+.eval-example p {
+  margin: 0.25rem 0;
+}
+
+/* learned-question marking on the evaluation page */
+.eval-toc-learned {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  color: #2e7d32;
+  font-weight: 600;
+}
+.eval-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #e3e7ee;
+  border-radius: 6px;
+  background: #f7f9fc;
+  font-size: 0.88rem;
+  color: #555;
+}
+.eval-toolbar label {
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.eval-questions > li {
+  cursor: pointer;
+  margin-left: -0.4rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  transition: background-color 0.12s, color 0.12s;
+}
+.eval-questions > li:hover {
+  background: #f0f4fa;
+}
+.eval-questions > li:focus-visible {
+  outline: 2px solid #2255cc;
+  outline-offset: 1px;
+}
+.eval-questions > li.learned {
+  color: #999;
+}
+.eval-questions > li.learned::marker {
+  color: #2e7d32;
+}
+.eval-questions > li.learned .eval-followups {
+  color: #aaa;
+}
+.eval-check {
+  color: #2e7d32;
+  font-weight: 700;
+}
+.eval-all-learned {
+  color: #2e7d32;
+  font-size: 0.9rem;
+}
+
+/* Small metric cards (week 5 day 23 notes): two per row, one card per metric. */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.metric-grid svg {
+  width: 100%;
+  height: auto;
+}
+
+/* An underlined topic heading, so back-to-back topics are easy to tell apart (day 23's
+   metrics / logs / traces). */
+.notes-page h4.topic.topic-line {
+  margin-top: 2.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid #4a6fa5;
+}
+
+/* ------------------------------------------------------------------ */
+/* day 23 lecture — before / after demos for INP and CLS               */
+/* ------------------------------------------------------------------ */
+.lecture-page.lecture-wide {
+  max-width: 1280px;
+}
+.lecture-page h2.fe-title {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.5rem;
+  border-bottom: 2px solid #4a6fa5;
+  padding-bottom: 0.3rem;
+}
+.fe-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+.fe-hint {
+  margin: 0 0 0.6rem;
+  color: #5b6b82;
+  font-size: 0.9rem;
+}
+.fe-replay {
+  font-size: 0.8rem;
+  padding: 0.15rem 0.6rem;
+  cursor: pointer;
+}
+.fe-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .fe-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.fe-col {
+  border: 1px solid #d6dbe6;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  min-width: 0;
+}
+.fe-col > header {
+  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.fe-col.before > header {
+  background: #fdf3f3;
+  color: #a33;
+  border-bottom: 2px solid #d98b8b;
+}
+.fe-col.after > header {
+  background: #eef8ee;
+  color: #2e7d32;
+  border-bottom: 2px solid #7dbb7d;
+}
+.fe-demo {
+  padding: 0.75rem 0.8rem;
+  min-height: 15rem;
+}
+.fe-col pre {
+  margin: 0;
+  border-radius: 0;
+  font-size: 0.78rem;
+  overflow-x: auto;
+}
+.fe-demo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+}
+.fe-stat {
+  margin: 0.4rem 0;
+  font-size: 0.8rem;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+.fe-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-height: 9rem;
+  overflow: auto;
+  font-size: 0.8rem;
+  border: 1px solid #eee;
+}
+.fe-cards {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.25rem;
+}
+.fe-card {
+  background: #eef3ff;
+  border: 1px solid #7ea6e0;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 0.2rem 0;
+}
+.fe-ticker {
+  margin: 0 0 0.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.fe-scroll {
+  overflow: auto;
+  border: 1px solid #ddd;
+  font-size: 0.8rem;
+}
+.fe-vrow {
+  box-sizing: border-box;
+  padding: 0 0.5rem;
+  line-height: 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.fe-banner {
+  height: 72px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff1e6;
+  border: 1px solid #e8a060;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.fe-banner-slot {
+  height: 72px;
+}
+.fe-skeleton {
+  height: 100%;
+  background: #eee;
+  border-radius: 6px;
+}
+.fe-products {
+  margin: 0.6rem 0;
+  padding-left: 1.2rem;
+}
+.fe-cls {
+  margin: 0.6rem 0 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fe-cls.ok {
+  color: #2e7d32;
+}
+.fe-cls.bad {
+  color: #c0392b;
+}
+.fe-cls small {
+  font-weight: 400;
+  color: #777;
+}
+.fe-video {
+  margin: 0.75rem 0 0;
+  max-width: 560px;
+}
+.fe-video video {
+  width: 100%;
+  border: 1px solid #d6dbe6;
+  border-radius: 8px;
+}
+.fe-video figcaption {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 0.25rem;
+}
+
+/* Claude Code / Codex switch above a tool-specific section (day 26). */
+.tool-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0 1rem;
+  font-size: 0.82rem;
+  color: #555;
+}
+.tool-toggle button {
+  padding: 0.25rem 0.9rem;
+  border: 1px solid #c0c8d4;
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.tool-toggle button:hover {
+  border-color: #2255cc;
+  color: #2255cc;
+}
+.tool-toggle button.active {
+  background: #2255cc;
+  border-color: #2255cc;
+  color: #fff;
+}
+.notes-page h5.topic-sub {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 0.95rem;
+  color: #4a6fa5;
+}
+
+/* A bigger section heading than h3.part, for pages whose sections must stand apart from the
+   topic headings under them (day 26). */
+.notes-page h3.part.part-lg {
+  margin-top: 3.6rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #14233c;
+  border-left-width: 8px;
+  border-left-color: #2255cc;
+  padding: 0.7rem 1rem;
+}
+
+/* day 27 notes — mocked side-by-side chat / JSON demos (Demos.tsx)      */
+.chat-demo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
+}
+@media (max-width: 760px) {
+  .chat-demo-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.chat-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  border: 1px solid #e1e5eb;
+  border-radius: 6px;
+  padding: 0.7rem;
+  background: #fafbfc;
+}
+.chat-pane-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #14233c;
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 15rem;
+}
+.chat-bubble {
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  max-width: 92%;
+}
+.chat-user {
+  align-self: flex-end;
+  background: #2255cc;
+  color: #fff;
+}
+.chat-bot {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid #e1e5eb;
+}
+.chat-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: #777;
+  font-size: 0.85rem;
+}
+.chat-input-row {
+  display: flex;
+  gap: 0.4rem;
+}
+.chat-input-row input,
+.chat-input-row textarea {
+  flex: 1;
+  resize: none;
+  font-family: inherit;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 5px;
+  font-size: 0.84rem;
+  background: #fff;
+}
+.chat-input-row button {
+  padding: 0.35rem 0.8rem;
+  font-weight: 600;
+  border: 1px solid #2255cc;
+  border-radius: 5px;
+  background: #2255cc;
+  color: #fff;
+  cursor: pointer;
+}
+.chat-input-row button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chat-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #b36b1c;
+  font-weight: 600;
+}
+.json-label {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  color: #5b6b82;
+}
+.notes-page pre.json-raw,
+.notes-page pre.json-error {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 5px;
+}
+.notes-page pre.json-raw {
+  background: #1c1c1c;
+  color: #d4d4d4;
+}
+.notes-page pre.json-error {
+  background: #fdf3f3;
+  color: #c0392b;
+  border: 1px solid #d98b8b;
+}
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #7dbb7d;
+  border-left-width: 5px;
+  border-radius: 5px;
+  background: #eef8ee;
+  font-size: 0.86rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* ai day 30 lecture — simulated chatbots for the workflow patterns    */
+/* ------------------------------------------------------------------ */
+.wf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid #222;
+  margin: 0 0 1.25rem;
+}
+.wf-tabs a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: 1px solid #ddd;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: #f7f8f9;
+  color: #5a6470;
+  text-decoration: none;
+}
+.wf-tabs a.is-active {
+  background: #222;
+  border-color: #222;
+  color: #fff;
+}
+.wf-blurb {
+  margin: -1rem 0 1.25rem;
+  color: #5a6470;
+  font-size: 0.92rem;
+}
+.wf-chat {
+  border: 1px solid #d5dae0;
+  border-radius: 10px;
+  background: #fff;
+  overflow: visible;
+}
+.wf-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid #e4e7eb;
+  background: #f7f8fa;
+  border-radius: 10px 10px 0 0;
+}
+.wf-chat-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.wf-reset {
+  margin-left: auto;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+}
+.wf-reset:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wf-chat-toolbar {
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid #e4e7eb;
+}
+.wf-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.wf-modes button {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+.wf-modes button.is-active {
+  background: #2e5fa8;
+  border-color: #2e5fa8;
+  color: #fff;
+}
+.wf-log {
+  height: 30rem;
+  overflow-y: auto;
+  padding: 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: #fbfcfd;
+}
+.wf-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 88%;
+}
+.wf-msg.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.wf-msg.bot {
+  align-self: flex-start;
+}
+.wf-bubble {
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  background: #eef1f5;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+.wf-msg.user .wf-bubble {
+  background: #2e5fa8;
+  color: #fff;
+}
+.wf-typing {
+  font-size: 0.85rem;
+  color: #888;
+  font-style: italic;
+}
+.wf-step {
+  border: 1px solid #e1e5ea;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 0.84rem;
+}
+.wf-step-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+}
+.wf-step-icon {
+  width: 1rem;
+  text-align: center;
+  color: #3d8b40;
+  font-weight: 700;
+}
+.wf-spinner {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid #c9d3e0;
+  border-top-color: #2e5fa8;
+  border-radius: 50%;
+  animation: wf-spin 0.7s linear infinite;
+}
+@keyframes wf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.wf-kind {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  cursor: help;
+}
+.wf-kind.kind-model {
+  background: #e3ecf8;
+  color: #2e5fa8;
+}
+.wf-kind.kind-code {
+  background: #efe6f7;
+  color: #6b3fa0;
+}
+.wf-kind.kind-tool {
+  background: #fdf0dc;
+  color: #a36200;
+}
+.wf-step-label {
+  font-weight: 600;
+}
+.wf-step-wait {
+  color: #888;
+  font-style: italic;
+}
+.wf-step-result.tone-ok {
+  color: #2f6f32;
+}
+.wf-step-result.tone-bad {
+  color: #c0392b;
+}
+.wf-step-result.tone-warn {
+  color: #b36b00;
+}
+.wf-step-ms {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #8a929c;
+  font-variant-numeric: tabular-nums;
+}
+.wf-step-more {
+  font-size: 0.72rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+.wf-step-detail {
+  border-top: 1px dashed #e1e5ea;
+  padding: 0.4rem 0.6rem 0.5rem;
+}
+.wf-io {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #8a929c;
+}
+.wf-step-detail pre {
+  margin: 0.15rem 0 0.4rem;
+  padding: 0.4rem 0.55rem;
+  background: #f5f6f8;
+  color: #1c1c1c;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wf-note {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border-left: 3px solid;
+}
+.wf-note.tone-info {
+  background: #eef4fc;
+  border-color: #2e5fa8;
+}
+.wf-note.tone-warn {
+  background: #fff6e6;
+  border-color: #d08a00;
+}
+.wf-note.tone-bad {
+  background: #fdeeee;
+  border-color: #c0392b;
+}
+.wf-note.tone-ok {
+  background: #edf7ee;
+  border-color: #3d8b40;
+}
+.wf-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 0;
+  border-top: 1px solid #e4e7eb;
+}
+.wf-suggest button {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid #c9d3e0;
+  border-radius: 999px;
+  background: #f5f8fc;
+  color: #2e5fa8;
+  cursor: pointer;
+  text-align: left;
+}
+.wf-suggest button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wf-input {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem 0.8rem;
+}
+.wf-input input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #c7cdd4;
+  border-radius: 6px;
+}
+.wf-input button {
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2e5fa8;
+  color: #fff;
+  cursor: pointer;
+}
+.wf-input button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+/* hover / focus tooltip: <span class="wf-tip" data-tip="…"> */
+.wf-tip {
+  position: relative;
+}
+.wf-tip:hover::after,
+.wf-tip:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  width: max-content;
+  max-width: 18rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+.wf-sim {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #fff6e6;
+  border: 1px solid #e8c37a;
+  color: #8a5a00;
+  cursor: help;
+}
+/* the "Show AI reasoning" switch above the demo tabs */
+.wf-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+}
+.wf-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.wf-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wf-switch-track {
+  position: relative;
+  width: 2.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: #c7cdd4;
+  transition: background 0.15s;
+}
+.wf-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.wf-switch input:checked + .wf-switch-track {
+  background: #2e5fa8;
+}
+.wf-switch input:checked + .wf-switch-track::after {
+  transform: translateX(1rem);
+}
+.wf-switch input:focus-visible + .wf-switch-track {
+  outline: 2px solid #2e5fa8;
+  outline-offset: 2px;
+}
+.wf-switch-hint {
+  font-weight: 400;
+  color: #8a929c;
+}
+/* typing indicator shown instead of the steps when reasoning is hidden */
+.wf-dots {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+}
+.wf-dots span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #8a929c;
+  animation: wf-bounce 1.2s infinite ease-in-out;
+}
+.wf-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.wf-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes wf-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-0.3rem);
+    opacity: 1;
+  }
+}
+/* labelled suggestion rows (Easy / Hard) and the model's reasoning notes */
+.wf-suggest-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+.wf-suggest-label {
+  min-width: 2.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8a929c;
+}
+.wf-note.tone-think {
+  background: none;
+  border-color: #c9d3e0;
+  color: #5a6470;
+  font-style: italic;
+}
