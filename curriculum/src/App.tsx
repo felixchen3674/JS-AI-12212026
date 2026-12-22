@@ -4,10 +4,16 @@ import Home from "./Home";
 import IdeShortcuts from "./general/IdeShortcuts";
 import CommonSense from "./general/CommonSense";
 
-import D1Lecture from "./web-fundamentals/day1-html-css-dom/lecture/Lecture";
-import D1Notes from "./web-fundamentals/day1-html-css-dom/Notes";
-import D1Practice from "./web-fundamentals/day1-html-css-dom/Practice";
-import D1Concepts from "./web-fundamentals/day1-html-css-dom/Concepts";
+import D1Lecture from "./1-web-fundamentals/day1-html-css-dom/lecture/Lecture";
+import D1Notes from "./1-web-fundamentals/day1-html-css-dom/Notes";
+import D1Practice from "./1-web-fundamentals/day1-html-css-dom/Practice";
+import D1Concepts from "./1-web-fundamentals/day1-html-css-dom/Concepts";
+
+import D2Lecture from "./1-web-fundamentals/day2-typescript-core/lecture/Lecture";
+import D2Notes from "./1-web-fundamentals/day2-typescript-core/Notes";
+import D2Practice from "./1-web-fundamentals/day2-typescript-core/Practice";
+import D2Concepts from "./1-web-fundamentals/day2-typescript-core/Concepts";
+import D2Lab from "./1-web-fundamentals/day2-typescript-core/Lab";
 
 function App() {
   return (
@@ -24,6 +30,12 @@ function App() {
         path="/web-fundamentals/day1-html-css-dom/concepts"
         element={<D1Concepts />}
       />
+      <Route path="/web-fundamentals/day2-typescript-core/lecture" element={<D2Lecture />} />
+      <Route path="/web-fundamentals/day2-typescript-core/notes" element={<D2Notes />} />
+      <Route path="/web-fundamentals/day2-typescript-core/practice" element={<D2Practice />} />
+      <Route path="/web-fundamentals/day2-typescript-core/concepts" element={<D2Concepts />} />
+      <Route path="/web-fundamentals/day2-typescript-core/lab" element={<D2Lab />} />
+
       {/* General Notes */}
       <Route path="/general/ide-shortcuts" element={<IdeShortcuts />} />
       <Route path="/general/common-sense" element={<CommonSense />} />

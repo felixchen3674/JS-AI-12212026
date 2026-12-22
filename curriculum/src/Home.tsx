@@ -103,6 +103,7 @@ export default function Home() {
       <h1>JS + AI Curriculum</h1>
       <ul>
         <DayRow category={CATEGORIES[0]} day={CATEGORIES[0].days[0]} />
+        <DayRow category={CATEGORIES[0]} day={CATEGORIES[0].days[1]} />
       </ul>
     </div>
   );
