@@ -9,11 +9,10 @@ export default function Practice() {
 
       <h1>Day 2 — Practice</h1>
       <p className="intro">
-        Everything on this page is required, including the two challenges at the end — bring it to the
-        6pm lab.
+        Everything on this page is required, including the two challenges at the end.
       </p>
       <p className="callout">
-        Work through these during the gap between lecture and lab. Use <code>notes.html</code> as your
+        Work through these after the lecture. Use the Notes page as your
         reference if you get stuck on syntax.
       </p>
 

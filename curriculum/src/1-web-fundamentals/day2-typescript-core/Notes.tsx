@@ -9,7 +9,7 @@ export default function Notes() {
       <DayNav day="day2-typescript-core" current="notes" />
 
       <header className="lecture-header">
-        <p className="eyebrow"><En>Week 1 · Day 2 · Notes</En><Zh>第一周 · 第二天 · 笔记</Zh></p>
+        <p className="eyebrow"><En>Day 2 · Notes</En><Zh>第二天 · 笔记</Zh></p>
         <h1>TypeScript Core</h1>
         <p className="subtitle"><En>Executive summary → full walkthrough</En><Zh>核心摘要 → 完整讲解</Zh></p>
       </header>

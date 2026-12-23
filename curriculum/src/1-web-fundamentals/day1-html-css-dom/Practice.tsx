@@ -10,11 +10,10 @@ export default function Practice() {
       <p className="intro">
         No starter files, no exact expected output, no test cases — each sketch below just shows
         roughly what to aim for. Build these from scratch in your own HTML/CSS file(s), one running
-        page you build up task by task. Come to the 6pm lab ready to open your file and explain or
-        modify it live.
+        page you build up task by task. Be ready to open your file and explain or modify it live.
       </p>
       <p className="callout">
-        Work through these during the gap between lecture and lab. Use <code>notes.html</code> as your
+        Work through these after the lecture. Use the Notes page as your
         reference if you get stuck on syntax — don't use AI to generate the answer.
       </p>
 
