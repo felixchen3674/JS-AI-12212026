@@ -21,6 +21,12 @@ import D3Practice from "./1-web-fundamentals/day3-javascript-core/Practice";
 import D3Concepts from "./1-web-fundamentals/day3-javascript-core/Concepts";
 import D3Lab from "./1-web-fundamentals/day3-javascript-core/Lab";
 
+import D4Lecture from "./1-web-fundamentals/day4-js-functions/lecture/Lecture";
+import D4Notes from "./1-web-fundamentals/day4-js-functions/Notes";
+import D4Practice from "./1-web-fundamentals/day4-js-functions/Practice";
+import D4Concepts from "./1-web-fundamentals/day4-js-functions/Concepts";
+import D4Lab from "./1-web-fundamentals/day4-js-functions/Lab";
+
 function App() {
   return (
     <Routes>
@@ -47,6 +53,12 @@ function App() {
       <Route path="/web-fundamentals/day3-javascript-core/practice" element={<D3Practice />} />
       <Route path="/web-fundamentals/day3-javascript-core/concepts" element={<D3Concepts />} />
       <Route path="/web-fundamentals/day3-javascript-core/lab" element={<D3Lab />} />
+
+      <Route path="/web-fundamentals/day4-js-functions/lecture" element={<D4Lecture />} />
+      <Route path="/web-fundamentals/day4-js-functions/notes" element={<D4Notes />} />
+      <Route path="/web-fundamentals/day4-js-functions/practice" element={<D4Practice />} />
+      <Route path="/web-fundamentals/day4-js-functions/concepts" element={<D4Concepts />} />
+      <Route path="/web-fundamentals/day4-js-functions/lab" element={<D4Lab />} />
 
       {/* General Notes */}
       <Route path="/general/ide-shortcuts" element={<IdeShortcuts />} />
