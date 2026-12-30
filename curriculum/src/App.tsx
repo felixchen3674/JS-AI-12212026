@@ -33,6 +33,12 @@ import D5Practice from "./1-web-fundamentals/day5-promises-apis/Practice";
 import D5Concepts from "./1-web-fundamentals/day5-promises-apis/Concepts";
 import D5Lab from "./1-web-fundamentals/day5-promises-apis/Lab";
 
+import D6Lecture from "./2-react-fundamentals/day6-components-basics/lecture/Lecture";
+import D6Notes from "./2-react-fundamentals/day6-components-basics/Notes";
+import D6Practice from "./2-react-fundamentals/day6-components-basics/Practice";
+import D6Concepts from "./2-react-fundamentals/day6-components-basics/Concepts";
+import D6Lab from "./2-react-fundamentals/day6-components-basics/Lab";
+
 function App() {
   return (
     <Routes>
@@ -71,6 +77,12 @@ function App() {
       <Route path="/web-fundamentals/day5-promises-apis/practice" element={<D5Practice />} />
       <Route path="/web-fundamentals/day5-promises-apis/concepts" element={<D5Concepts />} />
       <Route path="/web-fundamentals/day5-promises-apis/lab" element={<D5Lab />} />
+
+      <Route path="/react-fundamentals/day6-components-basics/lecture" element={<D6Lecture />} />
+      <Route path="/react-fundamentals/day6-components-basics/notes" element={<D6Notes />} />
+      <Route path="/react-fundamentals/day6-components-basics/practice" element={<D6Practice />} />
+      <Route path="/react-fundamentals/day6-components-basics/concepts" element={<D6Concepts />} />
+      <Route path="/react-fundamentals/day6-components-basics/lab" element={<D6Lab />} />
 
       {/* General Notes */}
       <Route path="/general/ide-shortcuts" element={<IdeShortcuts />} />

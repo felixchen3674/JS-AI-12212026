@@ -1,67 +1,67 @@
-// application programming interface
+// // application programming interface
 
-// GET
-// POST
-// PUT / PATCH
-// DELETE
+// // GET
+// // POST
+// // PUT / PATCH
+// // DELETE
 
-// async
-// fetch("https://dummyjson.com/users/1");
-// pending, success, rejected
-// .then((res) => res.json())
-// .then((user) => {
-//   console.log(user.email);
+// // async
+// // fetch("https://dummyjson.com/users/1");
+// // pending, success, rejected
+// // .then((res) => res.json())
+// // .then((user) => {
+// //   console.log(user.email);
+// // });
+
+// // for(let i=0;i<100000000000;i++){}
+
+// // console.log("qweoiqwjeo")
+
+// const p = new Promise((resolve, reject) => {
+//   if (Math.random() > 0.5) {
+//     resolve("success");
+//   } else {
+//     reject("error message");
+//   }
 // });
 
-// for(let i=0;i<100000000000;i++){}
+// const foo = async () => {
+//   try {
+//     const value = await p;
+//     console.log(value);
+//   } catch (err) {
+//     console.log(err);
+//   } finally {
+//     console.log("finally");
+//   }
+// };
 
-// console.log("qweoiqwjeo")
+// // foo();
 
-const p = new Promise((resolve, reject) => {
-  if (Math.random() > 0.5) {
-    resolve("success");
-  } else {
-    reject("error message");
-  }
-});
+// const fetchUserById = async () => {
+//   try {
+//     const response = await fetch("https://dummyjson.com/users/1");
+//     const user = await response.json();
+//     console.log(user);
+//   } catch (err) {
+//     console.log("err", err);
+//   }
+// };
 
-const foo = async () => {
-  try {
-    const value = await p;
-    console.log(value);
-  } catch (err) {
-    console.log(err);
-  } finally {
-    console.log("finally");
-  }
-};
+// const updateUserById = async () => {
+//   const response = await fetch("https://dummyjson.com/users/2", {
+//     method: "PUT" /* or PATCH */,
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({
+//       lastName: "Owais",
+//     }),
+//   });
+//   const updatedUser = await response.json();
+// };
 
-// foo();
-
-const fetchUserById = async () => {
-  try {
-    const response = await fetch("https://dummyjson.com/users/1");
-    const user = await response.json();
-    console.log(user);
-  } catch (err) {
-    console.log("err", err);
-  }
-};
-
-const updateUserById = async () => {
-  const response = await fetch("https://dummyjson.com/users/2", {
-    method: "PUT" /* or PATCH */,
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      lastName: "Owais",
-    }),
-  });
-  const updatedUser = await response.json();
-};
-
-// fetchUserById();
+// // fetchUserById();
 
 
 
-// axios
+// // axios
 

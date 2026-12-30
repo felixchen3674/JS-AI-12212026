@@ -107,6 +107,7 @@ export default function Home() {
         <DayRow category={CATEGORIES[0]} day={CATEGORIES[0].days[2]} />
         <DayRow category={CATEGORIES[0]} day={CATEGORIES[0].days[3]} />
         <DayRow category={CATEGORIES[0]} day={CATEGORIES[0].days[4]} />
+        <DayRow category={CATEGORIES[1]} day={CATEGORIES[1].days[0]} />
       </ul>
     </div>
   );
